@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Регистрация — Cafe House{% endblock %}
+
+{% block content %}
+<section class="contact section-padding">
+  <div class="container">
+    <h2 class="text-center mb-4">Регистрация</h2>
+    <form method="post" class="custom-form contact-form mx-auto" style="max-width: 480px;">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Имя пользователя</label>
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        <label for="id_email" class="form-label">Email</label>
+        {{ form.email }}
+      </div>
+      <div class="mb-3">
+        <label for="id_password1" class="form-label">Пароль</label>
+        {{ form.password1 }}
+      </div>
+      <div class="mb-3">
+        <label for="id_password2" class="form-label">Повторите пароль</label>
+        {{ form.password2 }}
+      </div>
+      <button type="submit" class="btn btn-success w-100">Создать аккаунт</button>
+      <p class="text-center mt-3">
+        Уже зарегистрированы? <a href="{% url 'users:login' %}">Войти</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+

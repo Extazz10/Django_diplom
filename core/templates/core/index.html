@@ -1,0 +1,575 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafe House — Главная</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;700&display=swap" rel="stylesheet">
+
+  <link href="{% static 'core/cafe_house/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/cafe_house/css/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'core/cafe_house/css/vegas.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/cafe_house/css/tooplate-barista.css' %}" rel="stylesheet">
+
+  <style>
+    /* маленькие правки для выравнивания контролов в navbar */
+    .nav-controls { display:flex; align-items:center; gap:8px; }
+    .nav-controls form { display:flex; gap:6px; align-items:center; margin:0; }
+    .hero-section { min-height:80vh; position:relative; overflow:hidden; }
+    .hero-slides { position:absolute; inset:0; z-index:0; }
+    .hero-content { position:relative; z-index:2; }
+    .search-input { width:190px; }
+    @media (max-width: 991px) {
+      .nav-controls { flex-direction:row; gap:6px; }
+      .search-input { width:120px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'core:index' %}">
+          <img src="{% static 'core/cafe_house/images/coffee-beans.png' %}" class="navbar-brand-image img-fluid" alt="Cafe House">
+          Cafe House
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="#section_1">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#section_2">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#section_3">Our Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#section_4">Today Specials</a></li>
+            <li class="nav-item"><a class="nav-link" href="#section_5">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="#section_6">Contact</a></li>
+          </ul>
+
+          <!-- Правый блок: поиск + аккаунт + резервация -->
+          <div class="nav-controls">
+            <!-- Поиск: метод GET, поле q -->
+            <form method="get" action="{% url 'menu:product_list' %}" class="d-flex align-items-center">
+              <input name="q" value="{{ request.GET.q|default:'' }}" class="form-control form-control-sm search-input" type="search" placeholder="По названию..." aria-label="Поиск">
+              <button class="btn btn-outline-light btn-sm" type="submit">Поиск</button>
+            </form>
+
+            {% if user.is_authenticated %}
+              <a href="{% url 'users:profile' %}" class="btn btn-outline-light btn-sm">{{ user.username }}</a>
+              <a href="{% url 'users:logout' %}" class="btn btn-light btn-sm">Выйти</a>
+            {% else %}
+              <a href="{% url 'users:login' %}" class="btn btn-light btn-sm">Войти</a>
+              <a href="{% url 'users:registration' %}" class="btn btn-outline-light btn-sm">Регистрация</a>
+            {% endif %}
+
+            <a class="btn btn-success btn-sm" href="{% url 'menu:reservation_create' %}">Reservation</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
+      <div class="hero-bg"></div>
+
+      <div class="container hero-content text-center text-white">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <em class="small-text">welcome to Cafe House</em>
+            <h1 class="display-4">Cafe House</h1>
+            <p class="lead">Your favourite coffee daily lives.</p>
+
+            <a class="btn custom-btn custom-border-btn me-2" href="#section_2">Our Story</a>
+            <a class="btn custom-btn" href="{% url 'menu:product_list' %}#section_3"><strong>Check Menu</strong></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section section-padding" id="section_2">
+      <div class="section-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 col-12">
+            <div class="ratio ratio-1x1">
+              <video autoplay loop muted class="custom-video">
+                <source src="{% static 'core/cafe_house/videos/pexels-mike-jones-9046237.mp4' %}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="about-video-info d-flex flex-column">
+                <h4 class="mt-auto">We Started Since 2025.</h4>
+                <h4>Best Cafe in Tashkent.</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 col-12 mt-4 mt-lg-0 mx-auto">
+            <em class="text-dark">Cafe House</em>
+            <h2 class="mb-3">Cafe KL</h2>
+            <p class="text-white">The café had been in the town for as long as anyone could remember, and it had become a beloved institution among the locals.</p>
+            <p class="text-white">The café was run by a friendly , Mr. Shukhrat.</p>
+            <a href="#barista-team" class="btn btn-outline-primary mt-3 mb-4">Meet Baristas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- TEAM (Creative Baristas) -->
+<section class="barista-section section-padding section-bg" id="barista-team">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center mb-4 pb-lg-2">
+        <em class="text-dark">Creative Baristas</em>
+        <h2>Meet People</h2>
+      </div>
+    </div>
+
+
+    <div class="row g-4 justify-content-center">
+      <!-- Boss -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/elegant-man.jpg' %}" class="team-block-image img-fluid" alt="Shukhrat">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Shukhrat</h4>
+            <p class="role-text mb-1">Boss</p>
+            <p class="member-tagline mb-0">Your favourite coffee daily lives tempor.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manager -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/cute-korean-barista-girl-pouring-coffee-prepare-filter-batch-brew-pour-working-cafe.jpg' %}" class="team-block-image img-fluid" alt="Anna">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Anna</h4>
+            <p class="role-text mb-1">Manager</p>
+            <p class="member-tagline mb-0">Your favourite coffee daily lives.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chief -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/Шеф-Повар.jpg' %}" class="team-block-image img-fluid" alt="Sergey">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Sergey</h4>
+            <p class="role-text mb-1">Chief</p>
+            <p class="member-tagline mb-0">"Life is a small kitchen where we cook a dish called happiness."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assistant Chief -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/Помощник-шефа повара.jpg' %}" class="team-block-image img-fluid" alt="Assistant">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Alien</h4>
+            <p class="role-text mb-1">Assistant Chief</p>
+            <p class="member-tagline mb-0">Cooking is an inspiration!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jordan -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/small-business-owner-drinking-coffee.jpg' %}" class="team-block-image img-fluid" alt="Jordan">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Jordan</h4>
+            <p class="role-text mb-1">Senior</p>
+            <p class="member-tagline mb-0">Your favourite coffee daily lives.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liza -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/smiley-business-woman-working-cashier.jpg' %}" class="team-block-image img-fluid" alt="Liza">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Liza</h4>
+            <p class="role-text mb-1">Barista</p>
+            <p class="member-tagline mb-0">Your favourite coffee daily consectetur.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waiters -->
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-block-wrap h-100 text-center">
+          <div class="team-block-image-wrap">
+            <img src="{% static 'core/cafe_house/images/team/Официанты_1.jpg' %}" class="team-block-image img-fluid" alt="Waiters">
+          </div>
+          <div class="team-block-info mt-2">
+            <h4 class="mb-0">Our Waiters</h4>
+            <p class="role-text mb-1">Waiters</p>
+            <p class="member-tagline mb-0">"Expensive food feeds the waiter more than the customer."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- MENU preview (локальные примеры) -->
+                <section class="menu-section section-padding" id="section_3">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-12 mb-4 mb-lg-0">
+                                <div class="menu-block-wrap">
+                                    <div class="text-center mb-4 pb-lg-2">
+                                        <em class="text-white">Delicious Menu</em>
+                                        <h4 class="text-white">Breakfast</h4>
+                                    </div>
+                                  {% if bakery_products %}
+                                    {% for product in bakery_products %}
+                                    <div class="menu-block">
+                                        <div class="d-flex align-items-center">
+                                            <h6>{{ product.name }}</h6>
+
+                                            <span class="underline"></span>
+                                        {% if product.discount_percent and product.discount_percent > 0 %}
+                                            <strong class="ms-auto">{{ product.price }} сум</strong>
+                                            <strong class="ms-2">{{ product.get_discounted_price|floatformat:0 }} сум</strong>
+                                            <span class="badge bg-danger ms-2">-{{ product.discount_percent }}%</span>
+                                        {% else %}
+                                            <strong class="ms-auto">{{ product.price|floatformat:0 }} сум</strong>
+                                        {% endif %}
+                                        </div>
+
+                                        <div class="border-top mt-2 pt-2">
+                                            <small>{{ product.description }}</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                  {% else %}
+                                    <p>class="text-white text-center">Нет товаров в категории «Выпечки».</p>
+                                  {% endif %}
+                            </div>
+                        </div>
+
+
+                            <div class="col-lg-6 col-12">
+                                <div class="menu-block-wrap">
+                                    <div class="text-center mb-4 pb-lg-2">
+                                        <em class="text-white">Favourite Menu</em>
+                                        <h4 class="text-white">Coffee</h4>
+                                    </div>
+                                  {% if coffee_products %}
+                                    {% for product in coffee_products %}
+                                    <div class="menu-block">
+                                        <div class="d-flex">
+                                            <h6>{{ product.name }}</h6>
+
+                                            <span class="underline"></span>
+                                        {% if product.discount_percent and product.discount_percent > 0 %}
+                                            <strong class="text-white ms-auto"><del>{{ product.price }} сум</del></strong>
+
+                                            <strong class="ms-2">{{ product.get_discounted_price|floatformat:0 }} сум</strong>
+                                        {% else %}
+                                            <strong class="ms-auto">{{ product.price|floatformat:0 }} сум</strong>
+                                        {% endif %}
+                                        </div>
+
+                                        <div class="border-top mt-2 pt-2">
+                                            <small>{{ product.description }}</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                  {% else %}
+                                  <p>class="text-white text-center">Нет товаров в категории «Кофе».</p>>
+                                  {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-12">
+                                <div class="menu-block-wrap">
+                                    <div class="text-center mb-4 pb-lg-2">
+                                        <em class="text-white">Cold-drinks Menu</em>
+                                        <h4 class="text-white">Cold-drinks</h4>
+                                    </div>
+                                  {% if cold_products %}
+                                    {% for product in cold_products %}
+                                    <div class="menu-block">
+                                        <div class="d-flex">
+                                            <h6>{{ product.name }}</h6>
+
+                                            <span class="underline"></span>
+                                        {% if product.discount_percent and product.discount_percent > 0 %}
+                                            <strong class="text-white ms-auto"><del>{{ product.price }} сум</del></strong>
+
+                                            <strong class="ms-2">{{ product.get_discounted_price|floatformat:0 }} сум</strong>
+                                        {% else %}
+                                            <strong class="ms-auto">{{ product.price|floatformat:0 }} сум</strong>
+                                        {% endif %}
+                                        </div>
+
+                                        <div class="border-top mt-2 pt-2">
+                                            <small>{{ product.description }}</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                  {% else %}
+                                  <p>class="text-white text-center">Нет товаров в категории «Холодные напитки».</p>>
+                                  {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-12">
+                                <div class="menu-block-wrap">
+                                    <div class="text-center mb-4 pb-lg-2">
+                                        <em class="text-white">Main-course Menu</em>
+                                        <h4 class="text-white">Main-course</h4>
+                                    </div>
+                                  {% if main_course %}
+                                    {% for product in main_course %}
+                                    <div class="menu-block">
+                                        <div class="d-flex">
+                                            <h6>{{ product.name }}</h6>
+
+                                            <span class="underline"></span>
+                                        {% if product.discount_percent and product.discount_percent > 0 %}
+                                            <strong class="text-white ms-auto"><del>{{ product.price }} сум</del></strong>
+
+                                            <strong class="ms-2">{{ product.get_discounted_price|floatformat:0 }} сум</strong>
+                                        {% else %}
+                                            <strong class="ms-auto">{{ product.price|floatformat:0 }} сум</strong>
+                                        {% endif %}
+                                        </div>
+
+                                        <div class="border-top mt-2 pt-2">
+                                            <small>{{ product.description }}</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                  {% else %}
+                                  <p>class="text-white text-center"Нет товаров в категории «Главное блюдо».</p>>
+                                  {% endif %}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+<!--Today_specials-->
+ <section class="specials-section section-padding" id="section_4">
+  <div class="container">
+    <h2 class="text-center mb-4">Сегодняшние предложения</h2>
+    <div class="row">
+      {% for product in specials %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'core/cafe_house/img/product-placeholder.jpg' %}" class="card-img-top" alt="{{ product.name }}">
+          {% endif %}
+          <div class="card-body text-center">
+            <h5>{{ product.name }}</h5>
+            <p>{{ product.description|truncatewords:12 }}</p>
+            <p class="text-danger">{{ product.get_discounted_price|floatformat:0 }} сум</p>
+            <a href="{% url 'menu:product_detail' slug=product.slug %}" class="btn btn-outline-danger btn-sm">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">Нет специальных предложений.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+       <!-- REVIEWS (Testimonials) -->
+<section class="reviews-section section-padding section-bg" id="section_5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-12 text-center mb-4 pb-lg-2">
+        <em>Reviews by Customers</em>
+        <h2>Testimonials</h2>
+      </div>
+
+      {% if reviews %}
+        <div class="col-lg-12">
+          <div class="row">
+            {% for rev in reviews %}
+              <div class="col-lg-4 col-md-6 col-12 mb-4">
+                <div class="reviews-block p-3 h-100" style="background: rgba(150,100,50,0.95); border-radius:10px;">
+                  <div class="reviews-block-image-wrap d-flex align-items-center mb-2">
+                    {% comment %} Если у пользователя есть профильное фото — показываем, иначе заглушка {% endcomment %}
+                    {% if rev.user.profile_image %}
+                      <img src="{{ rev.user.profile_image.url }}" class="reviews-block-image img-fluid rounded-circle" style="width:56px; height:56px; object-fit:cover;" alt="{{ rev.user.username }}">
+                    {% else %}
+                      <img src="{% static 'core/cafe_house/images/reviews/avatar-placeholder.png' %}" class="reviews-block-image img-fluid rounded-circle" style="width:56px; height:56px; object-fit:cover;" alt="avatar">
+                    {% endif %}
+                    <div class="ms-3">
+                      <h6 class="mb-0">{{ rev.user.get_full_name|default:rev.user.username }}</h6>
+                      <em class="small text-muted">{{ rev.product.name }}</em>
+                    </div>
+                  </div>
+
+                  <div class="reviews-block-info">
+                    <p class="mb-2">{{ rev.comment|linebreaksbr }}</p>
+                    <div class="d-flex border-top pt-3 mt-3 align-items-center">
+                      <strong>{{ rev.rating }} <small class="ms-2">Rating</small></strong>
+                      <div class="ms-auto">
+                        {% for i in "12345"|make_list %}
+                          {% if forloop.counter <= rev.rating %}
+                            <i class="bi-star-fill"></i>
+                          {% else %}
+                            <i class="bi-star"></i>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="col-12 text-center">
+          <p>Пока нет отзывов — будь первым!</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section section-padding" id="section_6">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12"><em>Say Hello</em><h2 class="mb-4 pb-lg-2">Contact</h2></div>
+
+          <div class="col-lg-6">
+            <!-- action на menu:contact (добавьте view contact_view в menu.views) -->
+            <form action="{% url 'core:contact' %}" method="post" class="custom-form contact-form" role="form">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-lg-6 mb-3">
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" name="name" id="name" class="form-control" placeholder="Jackson" required>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" name="email" id="email" class="form-control" placeholder="jack@gmail.com" required>
+                </div>
+                <div class="col-12 mb-3">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea name="message" rows="4" class="form-control" id="message" placeholder="Message" required></textarea>
+                </div>
+                <div class="col-lg-5 mx-auto mt-3">
+                  <button type="submit" class="form-control btn btn-primary">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-lg-6 mt-4 mt-lg-0 ps-lg-5">
+            <!-- Google iframe -->
+           <iframe
+            class="google-map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2998.123456789012!2d69.282!3d41.299!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z0JrQsNC90YLQtdC90LjQvdC40Y8!5e0!3m2!1sru!2s!4v1700000000000!5m2!1sru!2s"
+            width="100%"
+            height="350"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 me-auto">
+            <em class="d-block mb-2">Where to find us?</em>
+            <strong><i class="bi-geo-alt me-2"></i>Amir Temur street, 45a, Tashkent 100005, Uzbekistan</strong>
+            <ul class="social-icon mt-3">
+              <li class="social-icon-item"><a href="#" class="social-icon-link bi-facebook"></a></li>
+              <li class="social-icon-item"><a href="#" class="social-icon-link bi-twitter"></a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 mt-4 mb-3 mt-lg-0">
+            <em class="d-block mb-2">Contact</em>
+            <p class="mb-1"><strong>Phone:</strong> <a href="tel:+998909586023" class="text-white">(90) 958 60 23</a></p>
+            <p><strong>Email:</strong> <a href="mailto:hello@barista.com" class="text-white">hello@barista.com</a></p>
+          </div>
+          <div class="col-lg-5 mt-4">
+            <em class="d-block mb-2">Opening Hours</em>
+            <ul class="opening-hours-list">
+              <li>Mon-Fri <span class="underline"></span> <strong>9:00 - 18:00</strong></li>
+              <li>Sat <span class="underline"></span> <strong>11:00 - 16:30</strong></li>
+              <li>Sun <span class="underline"></span> <strong>Closed</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-12 text-center"><p class="mb-0"></p></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- JS -->
+  <script src="{% static 'core/cafe_house/js/jquery.min.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/jquery.sticky.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/click-scroll.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/vegas.min.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/custom.js' %}"></script>
+
+  <script>
+    (function($){
+      $(function(){
+        if ($.fn.vegas) {
+          $('.hero-slides').vegas({
+            slides: [
+              { src: "{% static 'core/cafe_house/images/slides/sincere-laugh-showing-picture-smartphone-casual-meeting-with-best-friends-restaurant-terrace.jpg' %}"
+            ],
+            transition: 'fade',
+            delay: 6000,
+            animation: 'kenburns',
+            overlay: true
+          });
+        }
+      });
+    })(jQuery);
+  </script>
+</body>
+</html>
+
+

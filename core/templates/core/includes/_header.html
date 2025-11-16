@@ -1,0 +1,49 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'core:index' %}">
+      <img src="{% static 'core/cafe_house/images/coffee-beans.png' %}" style="width:40px; height:40px; margin-right:10px;" alt="Cafe House">
+      <span class="h5 mb-0">Cafe House</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto me-3">
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:index' %}#section_1">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:index' %}#section_2">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'menu:product_list' %}">Our Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:index' %}#section_4">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:index' %}#section_5">Contact</a></li>
+      </ul>
+
+      <form class="d-flex me-3" method="get" action="{% url 'menu:product_list' %}">
+        <input name="q" class="form-control form-control-sm me-2" type="search" placeholder="По названию..." value="{{ request.GET.q|default:'' }}">
+        <button class="btn btn-outline-light btn-sm" type="submit">Поиск</button>
+      </form>
+
+      <div class="navbar-actions">
+        {% if user.is_authenticated %}
+          <a href="{% url 'menu:favourites' %}" class="btn btn-outline-light btn-sm">Избранное</a>
+          <a href="{% url 'menu:reservation_create' %}" class="btn btn-success btn-sm">Reservation</a>
+
+          <a href="{% url 'users:profile' %}" class="btn btn-outline-light btn-sm d-flex align-items-center">
+            {% if user.profile_image %}
+              <img src="{{ user.profile_image.url }}" alt="avatar" class="avatar-sm me-2">
+            {% else %}
+              <i class="bi-person-circle me-2 fs-5"></i>
+            {% endif %}
+            {{ user.username }}
+          </a>
+          <a href="{% url 'users:logout' %}" class="btn btn-light btn-sm">Выйти</a>
+        {% else %}
+          <a href="{% url 'users:login' %}" class="btn btn-light btn-sm">Войти</a>
+          <a href="{% url 'users:registration' %}" class="btn btn-outline-light btn-sm">Регистрация</a>
+          <a href="{% url 'users:registration' %}" class="btn btn-success btn-sm ms-2">Reservation</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

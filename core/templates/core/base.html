@@ -1,0 +1,226 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Cafe House{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;700&display=swap" rel="stylesheet">
+
+  <link href="{% static 'core/cafe_house/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/cafe_house/css/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'core/cafe_house/css/vegas.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/cafe_house/css/tooplate-barista.css' %}" rel="stylesheet">
+
+{% block extra_css %}
+  <style>
+.custom-form .form-control,
+.booking-form-wrap .form-control,
+.form-control,
+textarea.form-control {
+  background: linear-gradient(135deg, #a1ffce 0%, #faffd1 100%) !important;
+  color: #000 !important;
+  border: 1px solid #d0d0d0 !important;
+  box-shadow: none !important;
+}
+
+.custom-form .form-control::placeholder,
+.booking-form-wrap .form-control::placeholder,
+.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: #6b6b6b !important;
+  opacity: 1;
+}
+
+label, .form-label, .booking-form-wrap .form-label {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+.booking-form-wrap .btn-primary,
+.custom-form .btn-primary,
+.btn-primary {
+  background: linear-gradient(135deg, #b2fefa 0%, #0ed2f7 100%) !important;
+  border-color: #0d6efd !important;
+  color: #fff !important;
+}
+
+.booking-form-wrap,
+.booking-form-wrap .booking-form {
+  background: rgba(255,255,255,0.98) !important;
+  padding: 1rem !important;
+  border-radius: 8px !important;
+}
+
+.card, .menu-block-wrap, .team-block-wrap, .reviews-block {
+  background: rgba(255,255,255,0.95) !important;
+  color: #111 !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+}
+
+.section-padding .booking-form-wrap {
+  background: rgba(255,255,255,0.98) !important;
+}
+
+.reviews-section .reviews-block {
+  background: rgba(255,255,255,0.98) !important; /* светлый фон */
+  color: #111 !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  padding: 18px;
+  min-height: 200px;
+}
+
+.reviews-section .reviews-block-info,
+.reviews-section .reviews-block-info p,
+.reviews-section .reviews-block h6,
+.reviews-section .reviews-block em {
+  color: #111 !important;
+}
+
+.reviews-section .bi-star-fill {
+  color: #f5c518 !important;
+}
+.reviews-section .bi-star {
+  color: #ccc !important;
+}
+
+.reviews-section .text-muted {
+  color: #6c757d !important;
+}
+
+.reviews-section .reviews-block-image {
+  border: 2px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 576px) {
+  .reviews-section .reviews-block { padding: 12px; }
+}
+.bi-star-fill { color: #f5c518 !important; }
+.bi-star { color: #ddd !important; }
+.barista-section {
+  background: transparent;
+}
+
+/* карточка */
+.team-block-wrap {
+  background-color: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+.team-block-wrap:hover {
+  transform: translateY(-5px);
+}
+
+/* Фото */
+.team-block-image-wrap {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.team-block-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+/* Текстовые блоки */
+.team-block-info h4 {
+  font-weight: bold;
+  color: #000;
+}
+
+.role-text {
+  color: #333;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.member-tagline {
+  color: #000; /* ← делаем черный */
+  margin-top: 15px; /* ← отодвигаем ниже */
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.text-white input.form-control,
+.text-white textarea.form-control,
+.bg-dark input.form-control,
+.bg-dark textarea.form-control {
+  background: #fff !important;
+  color: #000 !important;
+  border-color: #dcdcdc !important;
+}
+.hero-section {
+      background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%) !important;
+      position: relative;
+      color: #fff;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+@media (max-width: 575.98px) {
+  .booking-form-wrap .form-control { font-size: 0.95rem; }
+  .col-sm-6 { flex: 0 0 50%; max-width: 50%; }
+  .team-block-image-wrap { max-width: 100%; }
+}
+  </style>
+  {% endblock %}
+
+
+</head>
+<body>
+  {% include 'core/includes/_header.html' %}
+
+  <main>
+    {% if messages %}
+      <div class="container mt-3">
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags }} alert-dismissible fade show" role="alert">
+            {{ m }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <strong>Cafe House</strong><br>
+          <small>Best coffee in town</small>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <small>© Cafe House {% now "Y" %}</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'core/cafe_house/js/jquery.min.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/jquery.sticky.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/click-scroll.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/vegas.min.js' %}"></script>
+  <script src="{% static 'core/cafe_house/js/custom.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

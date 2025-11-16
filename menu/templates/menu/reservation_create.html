@@ -1,0 +1,88 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Бронирование — Cafe House{% endblock %}
+
+{% block content %}
+<section class="booking-section section-padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-12 mx-auto">
+        <div class="booking-form-wrap bg-white p-4 rounded shadow-sm">
+          <div class="row g-0">
+            <div class="col-lg-7 p-3">
+              {% if user.is_authenticated %}
+                <form action="{% url 'menu:reservation_create' %}" method="post" class="custom-form booking-form">
+                  {% csrf_token %}
+                  <div class="text-center mb-3">
+                    <em class="text-dark d-block">Fill out the booking form</em>
+                    <h2 class="mb-0">Book a table</h2>
+                  </div>
+
+                  {{ form.non_field_errors }}
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label" for="{{ form.name.id_for_label }}">Full name</label>
+                      {{ form.name }}
+                      {{ form.name.errors }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label" for="{{ form.phone.id_for_label }}">Phone</label>
+                      {{ form.phone }}
+                      {{ form.phone.errors }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label" for="{{ form.date.id_for_label }}">Date</label>
+                      {{ form.date }}
+                      {{ form.date.errors }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label" for="{{ form.time.id_for_label }}">Time</label>
+                      {{ form.time }}
+                      {{ form.time.errors }}
+                    </div>
+
+                    <div class="col-12 mb-3">
+                      <label class="form-label" for="{{ form.people.id_for_label }}">People</label>
+                      {{ form.people }}
+                      {{ form.people.errors }}
+                    </div>
+
+                    <div class="col-12 mb-3">
+                      <label class="form-label" for="{{ form.note.id_for_label }}">Note</label>
+                      {{ form.note }}
+                      {{ form.note.errors }}
+                    </div>
+
+                    <div class="col-12 text-center">
+                      <button type="submit" class="btn btn-primary px-5">Submit</button>
+                    </div>
+                  </div>
+                </form>
+              {% else %}
+                <div class="p-4 text-center">
+                  <p>Чтобы сделать резерв — пожалуйста <a href="{% url 'users:login' %}">войдите</a> или <a href="{% url 'users:register' %}">зарегистрируйтесь</a>.</p>
+                  <a href="{% url 'users:login' %}" class="btn btn-light me-2">Войти</a>
+                  <a href="{% url 'users:register' %}" class="btn btn-outline-primary">Регистрация</a>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-block p-0">
+              <img src="{% static 'core/cafe_house/images/barman-with-fruits.jpg' %}" alt="Booking" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+
+
+
+
